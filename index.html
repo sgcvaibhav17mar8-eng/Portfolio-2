@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f3">
+    <meta name="description" content="A minimal digital exhibition of Vaibhav Gaur’s original Craftiq artwork.">
+    <title>Craftiq — Digital Exhibition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="exhibition">
+      <header class="site-header" id="site-header">
+        <a class="brand" href="#design/0" aria-label="Craftiq, first design">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>craftiq</span>
+        </a>
+
+        <div class="header-controls" aria-label="Design navigation">
+          <span class="image-counter" id="header-counter" aria-live="polite">01 / 07</span>
+          <button class="circle-button header-arrow" type="button" data-step="-1" aria-label="Previous design">
+            <span aria-hidden="true">←</span>
+          </button>
+          <button class="circle-button header-arrow" type="button" data-step="1" aria-label="Next design">
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+        <nav class="menu-panel" id="menu-panel" aria-label="Exhibition menu" hidden>
+          <button type="button" data-menu-action="gallery">View All Designs <span aria-hidden="true">↗</span></button>
+          <button type="button" data-menu-action="previous">Previous Design <span aria-hidden="true">←</span></button>
+          <button type="button" data-menu-action="next">Next Design <span aria-hidden="true">→</span></button>
+          <span class="menu-divider"></span>
+          <button type="button" data-panel="about">About Craftiq <span aria-hidden="true">↗</span></button>
+          <button type="button" data-panel="contact">Contact <span aria-hidden="true">↗</span></button>
+        </nav>
+      </header>
+
+      <main id="app">
+        <section class="view showcase-view" id="showcase-view" data-view="design" aria-label="Artwork showcase">
+          <div class="artwork-area" id="artwork-area">
+            <button class="circle-button side-button side-previous" type="button" data-step="-1" aria-label="Previous design">
+              <span aria-hidden="true">←</span>
+            </button>
+            <button class="artwork-button" id="artwork-button" type="button" aria-label="Open artwork in full-screen viewer">
+              <img id="main-artwork" src="1.png" alt="Craftiq portfolio cover artwork" fetchpriority="high">
+            </button>
+            <button class="circle-button side-button side-next" type="button" data-step="1" aria-label="Next design">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="bottom-action">
+            <button class="gallery-button" type="button" data-route="gallery">
+              <span>Back to Gallery</span>
+              <svg aria-hidden="true" viewBox="0 0 16 16">
+                <rect x="2" y="2" width="4" height="4" rx=".5"></rect>
+                <rect x="10" y="2" width="4" height="4" rx=".5"></rect>
+                <rect x="2" y="10" width="4" height="4" rx=".5"></rect>
+                <rect x="10" y="10" width="4" height="4" rx=".5"></rect>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="view gallery-view" id="gallery-view" data-view="gallery" aria-labelledby="gallery-title" hidden>
+          <div class="gallery-heading">
+            <h1 id="gallery-title">All designs</h1>
+            <p>07 original works</p>
+            <button class="gallery-return" type="button" data-return-design>Back to Design <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="gallery-grid" id="gallery-grid" aria-label="All seven original designs"></div>
+        </section>
+      </main>
+    </div>
+
+    <section class="fullscreen-viewer" id="fullscreen-viewer" data-view="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" aria-label="Full-screen artwork viewer" hidden>
+      <div class="viewer-toolbar">
+        <button class="viewer-close" type="button" data-close-viewer aria-label="Close full-screen viewer">×</button>
+        <p id="viewer-title">Craftiq — Portfolio Cover</p>
+        <span class="viewer-counter" id="viewer-counter">01 / 07</span>
+        <button class="circle-button viewer-step" type="button" data-step="-1" aria-label="Previous design">←</button>
+        <button class="circle-button viewer-step" type="button" data-step="1" aria-label="Next design">→</button>
+      </div>
+      <div class="viewer-stage" id="viewer-stage">
+        <img class="viewer-image" id="viewer-image" src="1.png" alt="Craftiq portfolio cover artwork">
+      </div>
+      <div class="viewer-controls" aria-label="Artwork zoom controls">
+        <button class="viewer-zoom" type="button" data-zoom="-1" aria-label="Zoom out">−</button>
+        <span id="zoom-indicator">FIT</span>
+        <button class="viewer-zoom" type="button" data-zoom="1" aria-label="Zoom in">+</button>
+        <button class="viewer-fit" type="button" data-zoom="reset">Fit</button>
+      </div>
+      <p class="viewer-hint">Scroll or pinch to zoom <span>·</span> Drag to explore <span>·</span> Esc to close</p>
+    </section>
+
+    <dialog class="info-dialog" id="about-dialog" aria-labelledby="about-dialog-title">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+      <p class="dialog-eyebrow">CRAFTIQ</p>
+      <h2 id="about-dialog-title">About Craftiq</h2>
+      <p>A personal design practice by Vaibhav Gaur — turning ideas into thoughtful, memorable visuals.</p>
+    </dialog>
+
+    <dialog class="info-dialog contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+      <p class="dialog-eyebrow">SAY HELLO</p>
+      <h2 id="contact-dialog-title">Contact</h2>
+      <a href="mailto:vaibhavgaur549@gmail.com">vaibhavgaur549@gmail.com</a>
+      <a href="tel:9458759806">+91 94587 59806</a>
+      <a href="https://www.linkedin.com/in/vaibhav-gaur-5658852a1/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a href="https://www.instagram.com/vaibhav_gaur.17/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    </dialog>
+  </body>
+</html>
